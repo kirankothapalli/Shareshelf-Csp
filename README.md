@@ -68,7 +68,7 @@ npm run dev       # starts on http://localhost:5000
 ```
 
 Demo accounts created by `npm run seed` (password `Passw0rd!` unless noted):
-- **Admin:** `admin@shareshelf.app` / value of `ADMIN_PASSWORD` in `.env` (default `Admin@12345`)
+- **Admin:** `admin@gmail.com` / value of `ADMIN_PASSWORD` in `.env` (default `admin123`)
 - **Student (verified):** `rohan@example.com`
 - **Student (verification pending):** `priya@example.com`
 - **School:** `admin@greenvalley.example.com`

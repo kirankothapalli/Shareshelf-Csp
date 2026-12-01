@@ -21,8 +21,8 @@ async function seed() {
 
   const admin = await User.create({
     name: 'Kiran (Admin)',
-    email: process.env.ADMIN_EMAIL || 'admin@shareshelf.app',
-    passwordHash: await bcrypt.hash(process.env.ADMIN_PASSWORD || 'Admin@12345', 10),
+    email: process.env.ADMIN_EMAIL || 'admin@gmail.com',
+    passwordHash: await bcrypt.hash(process.env.ADMIN_PASSWORD || 'admin123', 10),
     role: 'admin',
     verification: { status: 'approved' },
     location: { type: 'Point', coordinates: [81.5212, 16.5449], areaLabel: 'Bhimavaram - Town Center' },
@@ -168,7 +168,7 @@ async function seed() {
   });
 
   console.log('[seed] Done. Demo accounts (password: Passw0rd! for students/school):');
-  console.log(` - Admin:    ${admin.email} / ${process.env.ADMIN_PASSWORD || 'Admin@12345'}`);
+  console.log(` - Admin:    ${admin.email} / ${process.env.ADMIN_PASSWORD || 'admin123'}`);
   console.log(` - Student:  ${rohan.email} / Passw0rd!`);
   console.log(` - Student:  ${priya.email} / Passw0rd! (verification pending)`);
   console.log(` - School:   ${school.email} / Passw0rd!`);
