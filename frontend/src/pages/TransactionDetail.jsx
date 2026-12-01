@@ -69,10 +69,22 @@ export default function TransactionDetail() {
 
   useEffect(() => {
     if (txn?.status === 'pending' && isOwnerView()) {
-      navigator.geolocation?.getCurrentPosition((pos) => {
-        api.get('/meetup-points', { params: { near: `${pos.coords.latitude},${pos.coords.longitude}` } })
-          .then((res) => setMeetupPoints(res.data.points));
-      });
+      const loadFallback = () => {
+        api.get('/meetup-points').then((res) => setMeetupPoints(res.data.points)).catch(() => {});
+      };
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            api.get('/meetup-points', { params: { near: `${pos.coords.latitude},${pos.coords.longitude}` } })
+              .then((res) => setMeetupPoints(res.data.points))
+              .catch(loadFallback);
+          },
+          loadFallback,
+          { timeout: 5000 }
+        );
+      } else {
+        loadFallback();
+      }
     }
   }, [txn?.status]);
 
@@ -201,7 +213,7 @@ export default function TransactionDetail() {
             <p className="font-semibold mb-3">Chat</p>
             <div className="h-56 overflow-y-auto space-y-2 mb-3 pr-1">
               {messages.map((m) => (
-                <div key={m._id} className={`text-sm max-w-[80%] px-3 py-2 rounded-xl ${m.sender._id === user._id ? 'bg-forest text-white ml-auto' : 'bg-sage/50'}`}>
+                <div key={m._id} className={`text-sm max-w-[80%] px-3 py-2 rounded-xl ${m.sender?._id === user._id ? 'bg-forest text-white ml-auto' : 'bg-sage/50'}`}>
                   <p>{m.text}</p>
                 </div>
               ))}

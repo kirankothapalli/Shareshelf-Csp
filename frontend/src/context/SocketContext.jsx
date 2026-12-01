@@ -36,11 +36,13 @@ export function SocketProvider({ children }) {
     );
     newSocket.on('verification:updated', (payload) => {
       pushNotification(`Your verification was ${payload.status}`, payload.status === 'approved' ? 'success' : 'warning');
-      updateStoredUser({ verification: { ...user?.verification, status: payload.status } });
+      updateStoredUser((prev) => ({
+        verification: { ...(prev?.verification || {}), status: payload.status },
+      }));
     });
 
     return () => newSocket.disconnect();
-  }, [user]);
+  }, [user?._id]);
 
   function joinTransactionRoom(transactionId) {
     socket?.emit('room:join', transactionId);

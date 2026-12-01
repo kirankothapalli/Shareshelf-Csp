@@ -89,13 +89,13 @@ const TRUST_POINTS = [
   { icon: '⭐', title: 'Community ratings', desc: 'Both parties rate each other after every exchange, building visible trust scores.' },
 ];
 
-function StatCounter({ end, suffix = '', label }) {
+function StatCounter({ end, prefix = '', suffix = '', label }) {
   const { ref, isVisible } = useScrollReveal({ threshold: 0.3 });
   const value = useCountUp(end, { shouldStart: isVisible, duration: 2200 });
   return (
     <div ref={ref} className="text-center">
       <p className="font-display text-4xl md:text-5xl font-bold text-forest counter-value">
-        {value.toLocaleString()}{suffix}
+        {prefix}{value.toLocaleString()}{suffix}
       </p>
       <p className="text-sm text-muted mt-2 font-medium">{label}</p>
     </div>
@@ -238,13 +238,13 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── IMPACT STATS ── */}
+      {/* ── STUDENT USABILITY STATS ── */}
       <section className="py-16 md:py-20 border-y border-ink/5 bg-card">
         <div className="max-w-4xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-          <StatCounter end={2400} suffix="+" label="Items shared" />
-          <StatCounter end={1850} suffix="+" label="Students helped" />
-          <StatCounter end={45} label="Communities reached" />
-          <StatCounter end={92} suffix="%" label="Donation rate" />
+          <StatCounter end={100} suffix="%" label="ID-verified community" />
+          <StatCounter end={20} suffix="km" label="Local campus radius" />
+          <StatCounter end={4} label="Easy steps to share" />
+          <StatCounter end={0} prefix="₹" label="Platform & listing fees" />
         </div>
       </section>
 
@@ -353,32 +353,6 @@ export default function Landing() {
                   <span className="text-3xl block mb-4">{tp.icon}</span>
                   <h3 className="font-display font-semibold text-base mb-2">{tp.title}</h3>
                   <p className="text-sm text-ink/60 leading-relaxed">{tp.desc}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── TESTIMONIALS SECTION ── */}
-      <section className="py-20 md:py-28">
-        <div className="max-w-4xl mx-auto px-4">
-          <ScrollReveal className="text-center mb-14">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold">
-              Stories from the community
-            </h2>
-          </ScrollReveal>
-
-          <div className="grid md:grid-cols-3 gap-5">
-            {TESTIMONIALS.map((t, i) => (
-              <ScrollReveal key={i} variant="up" delay={i * 150}>
-                <div className="glass-card rounded-2xl p-6 hover-lift h-full flex flex-col">
-                  <div className="text-3xl text-forest/20 font-display leading-none mb-2">"</div>
-                  <p className="text-sm text-ink/80 leading-relaxed flex-1">{t.quote}</p>
-                  <div className="mt-5 pt-4 border-t border-ink/5">
-                    <p className="font-medium text-sm">{t.name}</p>
-                    <p className="text-xs text-muted">{t.role}</p>
-                  </div>
                 </div>
               </ScrollReveal>
             ))}

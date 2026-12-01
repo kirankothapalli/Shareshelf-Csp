@@ -71,10 +71,22 @@ async function createListing(req, res, next) {
 }
 
 async function matchAgainstOpenRequests(listing) {
-  const regex = new RegExp(listing.title.split(' ').filter(Boolean).join('|'), 'i');
+  const escapedWords = listing.title
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const orConditions = [];
+  if (escapedWords.length > 0) {
+    orConditions.push({ title: new RegExp(escapedWords.join('|'), 'i') });
+  }
+  if (listing.subject) {
+    orConditions.push({ subject: listing.subject });
+  }
+  if (orConditions.length === 0) return;
+
   const candidates = await Request.find({
     status: 'open',
-    $or: [{ title: regex }, { subject: listing.subject || '' }],
+    $or: orConditions,
   }).populate('requester', 'email name');
 
   for (const reqDoc of candidates) {
@@ -101,10 +113,16 @@ async function getListings(req, res, next) {
   try {
     const {
       lat, lng, radius, category, type, semester, department, condition,
-      search, sort, page = 1, limit = 20,
+      search, sort, owner, status, page = 1, limit = 20,
     } = req.query;
 
     const filter = { status: 'active' };
+    if (owner) {
+      filter.owner = owner;
+      if (status === 'all' && req.user && req.user._id.toString() === owner.toString()) {
+        delete filter.status;
+      }
+    }
     if (category) filter.category = category;
     if (type) filter.type = type;
     if (semester) filter.semester = semester;

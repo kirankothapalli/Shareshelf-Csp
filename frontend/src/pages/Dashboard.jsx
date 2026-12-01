@@ -19,11 +19,11 @@ export default function Dashboard() {
   useEffect(() => {
     setLoading(true);
     Promise.all([
-      api.get('/listings', { params: { search: undefined } }).catch(() => ({ data: { items: [] } })),
+      api.get('/listings', { params: { owner: user._id, status: 'all', limit: 100 } }).catch(() => ({ data: { items: [] } })),
       api.get('/transactions/mine').catch(() => ({ data: { transactions: [] } })),
       api.get(`/ratings/user/${user._id}`).catch(() => ({ data: { ratings: [], summary: { avg: 0, count: 0 } } })),
     ]).then(([listingsRes, txnRes, ratingsRes]) => {
-      setListings(listingsRes.data?.items?.filter((l) => l.owner?._id === user._id || l.owner === user._id) || []);
+      setListings(listingsRes.data?.items || []);
       setTransactions(txnRes.data?.transactions || []);
       setRatings(ratingsRes.data || { ratings: [], summary: { avg: 0, count: 0 } });
     }).finally(() => setLoading(false));

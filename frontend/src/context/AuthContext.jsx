@@ -51,7 +51,8 @@ export function AuthProvider({ children }) {
 
   function updateStoredUser(patch) {
     setUser((prev) => {
-      const next = { ...prev, ...patch };
+      const resolved = typeof patch === 'function' ? patch(prev) : patch;
+      const next = { ...prev, ...resolved };
       localStorage.setItem('user', JSON.stringify(next));
       return next;
     });
